@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium User Manager</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for modern icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="ph ph-users-three"></i> Team Directory</h1>
+            <p class="subtitle">Manage your organization's members</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Column: Form & AI -->
+            <div class="sidebar">
+                <div class="glass-panel form-panel">
+                    <h2><i class="ph ph-user-plus"></i> <span id="formTitle">Add New Member</span></h2>
+                    <input type="hidden" id="userId">
+                    
+                    <div class="input-group">
+                        <i class="ph ph-user"></i>
+                        <input id="name" placeholder="Full Name" autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="ph ph-envelope-simple"></i>
+                        <input id="email" type="email" placeholder="Email Address" autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="ph ph-lock-key"></i>
+                        <input id="password" type="password" placeholder="Password (leave blank to keep)" autocomplete="off">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="submitBtn" class="btn-primary" onclick="submitForm()">
+                            <i class="ph ph-user-plus"></i> Add Member
+                        </button>
+                        <button id="cancelBtn" class="btn-secondary" onclick="cancelEdit()" style="display:none;">
+                            <i class="ph ph-x-circle"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-panel ai-panel">
+                    <h2><i class="ph ph-robot"></i> AI Assistant</h2>
+                    <div id="chatlog" class="chat-container">
+                        <div class="chat-message ai-message">
+                            <i class="ph-fill ph-robot"></i>
+                            <div class="msg-content">Hello! Ask me anything about the team data.</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input id="ai-query" placeholder="Ask a question..." onkeypress="if(event.key === 'Enter') askAI()">
+                        <button class="btn-icon" onclick="askAI()">
+                            <i class="ph ph-paper-plane-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: User List -->
+            <div class="content">
+                <div class="glass-panel users-panel">
+                    <h2><i class="ph ph-address-book"></i> Current Members <span class="badge">{{ users|length }}</span></h2>
+                    
+                    <div class="users-grid" id="users">
+                      {% for user in users %}
+                        <div class="user-card">
+                            <div class="user-avatar">
+                                {{ user.name[:1]|upper if user.name else '?' }}
+                            </div>
+                            <div class="user-info">
+                                <h3>{{ user.name }}</h3>
+                                <p><i class="ph ph-envelope-simple"></i> {{ user.email }}</p>
+                            </div>
+                            <div class="user-actions">
+                                <button class="btn-action edit" onclick="editUser('{{ user.id }}', '{{ user.name|replace('\'', '\\\'') }}', '{{ user.email|replace('\'', '\\\'') }}')" title="Edit User">
+                                    <i class="ph ph-pencil-simple"></i>
+                                </button>
+                                <button class="btn-action delete" onclick="deleteUser('{{ user.id }}')" title="Delete User">
+                                    <i class="ph ph-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                      {% else %}
+                        <div class="empty-state">
+                            <i class="ph ph-users"></i>
+                            <p>No members found in the directory.</p>
+                            <span>Add a new member to get started.</span>
+                        </div>
+                      {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
